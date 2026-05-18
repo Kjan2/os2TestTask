@@ -1,0 +1,9 @@
+build/
+frontend/node_modules/
+frontend/dist/*.map
+*.o
+*.a
+*.so
+*.log
+.cache
+task.txt

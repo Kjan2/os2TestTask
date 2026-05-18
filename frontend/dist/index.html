@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resource Monitor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Resource Monitor</h1>
+          <p>Linux host telemetry</p>
+        </div>
+        <div class="connection">
+          <span id="status">connecting</span>
+          <small>updated <b id="updatedAt">--:--:--</b></small>
+        </div>
+      </header>
+
+      <section class="summary-grid">
+        <article class="panel">
+          <span class="label">CPU</span>
+          <strong id="cpuValue">0.0%</strong>
+          <div class="bar"><i id="cpuBar"></i></div>
+        </article>
+        <article class="panel">
+          <span class="label">Memory</span>
+          <strong id="memoryValue">0 B / 0 B</strong>
+          <div class="bar warning"><i id="memoryBar"></i></div>
+        </article>
+        <article class="panel">
+          <span class="label">Load average</span>
+          <strong id="loadValue">0.00 / 0.00 / 0.00</strong>
+        </article>
+        <article class="panel">
+          <span class="label">Processes shown</span>
+          <strong id="processCount">0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <article class="panel chart-panel">
+          <div class="section-title">
+            <h2>History</h2>
+            <span><i class="cpu-dot"></i> CPU <i class="mem-dot"></i> Memory</span>
+          </div>
+          <canvas id="historyChart"></canvas>
+        </article>
+        <article class="panel cores-panel">
+          <div class="section-title"><h2>CPU cores</h2></div>
+          <div id="coreGrid" class="core-grid"></div>
+        </article>
+      </section>
+
+      <section class="workspace io-workspace">
+        <article class="panel">
+          <div class="section-title"><h2>Network</h2></div>
+          <div id="networkList" class="io-list"></div>
+        </article>
+        <article class="panel">
+          <div class="section-title"><h2>Disks</h2></div>
+          <div id="diskList" class="io-list"></div>
+        </article>
+      </section>
+
+      <section class="panel process-panel">
+        <div class="section-title"><h2>Processes</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><button data-sort="pid">PID</button></th>
+                <th>User</th>
+                <th>State</th>
+                <th><button data-sort="cpuPercent">CPU</button></th>
+                <th><button data-sort="memoryBytes">Memory</button></th>
+                <th><button data-sort="command">Command</button></th>
+              </tr>
+            </thead>
+            <tbody id="processBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
